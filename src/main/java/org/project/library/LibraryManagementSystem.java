@@ -129,7 +129,7 @@ public class LibraryManagementSystem {
         Member member = new Member(memberName, memberPhoneNumber);
         try {
             library.registerMember(member);
-            System.out.println(green("Member " + member.getMemberId() + " has been registered successfully....!"));
+            System.out.println(green("Member " + member.getId() + " has been registered successfully....!"));
         }
         catch (MemberNotAddedException e){
             System.out.println(red(e.getMessage()));

@@ -1,26 +1,93 @@
 package org.project.inventory.service;
 
+import org.project.common.IdGenerator;
+import org.project.common.InputMethods;
+import org.project.common.repository.CsvMapper;
+import org.project.common.repository.FileRepository;
+import org.project.common.repository.InMemoryRepository;
 import org.project.inventory.model.ProductCategory;
 import org.project.inventory.exception.InvalidArgumentException;
 import org.project.inventory.exception.InventoryException;
 import org.project.inventory.exception.ProductCategoryUnknown;
 import org.project.inventory.exception.ProductNotFoundException;
 import org.project.inventory.model.Product;
-import org.project.common.Repository;
+import org.project.common.repository.Repository;
+import org.project.inventory.repository.ProductCsvMapper;
 
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.*;
 
 public class Shop {
+    private final static Path MAIN_PATH = Paths.get("data/inventory.txt");
 //    Map<String, Product> productMap = new HashMap<>();
+    CsvMapper<Product> productCsvMapper = new ProductCsvMapper();
+    Repository<Product, String> productRepository = new FileRepository<>(MAIN_PATH, productCsvMapper);
+//    Repository<Product, String> productRepository = new InMemoryRepository<>();
 
-    Repository<Product> productRepository = new Repository<>();
+    private final IdGenerator idGenerator = new IdGenerator("P", 1001);
+
+//    private void saveAddedProductToDB(Product product){
+//        try {
+//            InputMethods.ifFileDoesNotExist(MAIN_PATH);
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        try(BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(MAIN_PATH.toFile(), true))){
+//            bufferedWriter.newLine();
+//            bufferedWriter.write(product.toFileString());
+//            System.out.println("Writing to DB is successful...!");
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//    }
+
+    public void loadDataFromDB(){
+        for (Product p : productRepository.getAll()){
+            String id = p.getId();
+            long count = Long.parseLong(id.split("P")[1]);
+            System.out.println("counter: " + count);
+            idGenerator.continueFrom(count);
+        }
+//        try {
+//            if (Files.notExists(MAIN_PATH)) {
+//                Files.createDirectories(MAIN_PATH.getParent());
+//                Files.writeString(MAIN_PATH, "");
+//            }
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        try (BufferedReader BR = new BufferedReader(new FileReader(MAIN_PATH.toFile()))) {
+//            String line;
+//            while((line = BR.readLine()) != null){
+//                if(line.isBlank()){
+//                    continue;
+//                }
+//                if(line.trim().equalsIgnoreCase(productCsvMapper.header())){
+//                    continue;
+//                }
+////                System.out.println("Line: |" + line + "|");
+////                String[] parts = line.split(",");
+//                Product product = productCsvMapper.fromLine(line);
+////                productRepository.add(product);
+////                loadProductsFromDB(parts[0], parts[1], Integer.parseInt(parts[2]), Double.parseDouble(parts[3]), ProductCategory.valueOf(parts[4]));
+//            }
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        productRepository;
+    }
 
     public Product addProductInShop(String name, int quantity, double price, String category)
             throws InventoryException {
         checkProduct(name, quantity, price);
         ProductCategory productCategory = defineAndValidateProductCategory(category);
-        Product newProduct = new Product(name, quantity, price, productCategory);
-        productRepository.add(newProduct.getId(), newProduct);
+        String id = idGenerator.next();
+        System.out.println("id: " + id);
+        Product newProduct = new Product(id, name, quantity, price, productCategory);
+        productRepository.add(newProduct);
         return newProduct;
     }
 
@@ -119,10 +186,13 @@ public class Shop {
         return searchedProducts.stream().toList();
     }
 
-    public void loadProductsFromDB(String id, String name, int quantity, double price, ProductCategory productCategory){
-        Product product = new Product(id, name, quantity, price, productCategory);
-        productRepository.add(product.getId(), product);
-    }
+//    public void loadProductsFromDB(String id, String name, int quantity, double price, ProductCategory productCategory){
+//        long currentCounter = Long.parseLong(id.split("P")[1]);   //==> P1001 => ["","1001"]
+//        System.out.println("CurrentCounter: " + currentCounter);
+//        idGenerator.continueFrom(currentCounter);
+//        Product product = new Product(id, name, quantity, price, productCategory);
+//        productRepository.add(product);
+//    }
 
     private void checkProduct(String name, int quantity, double price) throws InvalidArgumentException{
         if(name.isEmpty() || quantity <= 0 || price < 0){

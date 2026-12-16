@@ -1,10 +1,11 @@
 package org.project.library.model;
 
+import org.project.common.Identifiable;
 import org.project.library.exception.BookNotBorrowedException;
 
 import java.util.ArrayList;
 
-public class Member {
+public class Member implements Identifiable<String> {
     private static int counter = 1001;
     private final String memberId;
     private String memberName;
@@ -23,7 +24,8 @@ public class Member {
         this.phoneNumber = phoneNumber;
     }
 
-    public String getMemberId() {
+    @Override
+    public String getId() {
         return memberId;
     }
 
@@ -58,7 +60,7 @@ public class Member {
     }
 
     public void showBorrowedBooks() throws BookNotBorrowedException{
-        if(this.listOfBorrowedBooks.size() == 0) throw new BookNotBorrowedException("Member " + this.getMemberName() + " is not holding any Book...!");
+        if(this.listOfBorrowedBooks.isEmpty()) throw new BookNotBorrowedException("Member " + this.getMemberName() + " is not holding any Book...!");
         for (Book book : this.listOfBorrowedBooks){
             System.out.println(book);
         }

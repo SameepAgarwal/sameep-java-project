@@ -1,20 +1,22 @@
 package org.project.inventory.model;
 
+import org.project.common.IdGenerator;
+import org.project.common.Identifiable;
 import org.project.common.TablePrintable;
 
 import java.util.List;
 
-public class Product implements TablePrintable {
-
-    private static int counter = 101;
+public class Product implements TablePrintable, Identifiable<String> {
+//    private static int counter = 101;
     private final String id;
     private String name;
     private int quantity;
     private double price;
     private ProductCategory productCategory;
 
+    @Override
     public String getId() {
-        return id;
+        return id.toString();
     }
 
     public String getName() {
@@ -33,24 +35,29 @@ public class Product implements TablePrintable {
         return productCategory;
     }
 
-    public Product(String name, int quantity, double price, ProductCategory productCategory){
-        this.id = String.valueOf(counter);
-        counter++;
+    public Product(String id, String name, int quantity, double price, ProductCategory productCategory){
+//        this.id = new IdGenerator("P", 101);
+//        this.id = String.valueOf(counter);
+        this.id = id;
+//        counter++;
         this.name = name;
         this.quantity = quantity;
         this.price = price;
         this.productCategory = productCategory;
     }
 
-    public Product(String id, String name, int quantity, double price, ProductCategory productCategory){
-        this.id = id;
-        counter = Math.max(counter, Integer.parseInt(this.id));
-        counter++;
-        this.name = name;
-        this.quantity = quantity;
-        this.price = price;
-        this.productCategory = productCategory;
-    }
+//    public Product(String id, String name, int quantity, double price, ProductCategory productCategory){
+//        this.id = id;
+////        long counter = Long.parseLong(id.split("P")[0]);
+////        counter = Math.max(counter, Integer.parseInt(this.id));
+////        this.id = new IdGenerator("P",counter);
+////        this.id.continueFrom(counter);
+////        counter++;
+//        this.name = name;
+//        this.quantity = quantity;
+//        this.price = price;
+//        this.productCategory = productCategory;
+//    }
 
     public void restock(int newQuantity){
         this.quantity += newQuantity;

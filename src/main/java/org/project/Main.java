@@ -33,8 +33,8 @@ public class Main {
 //        BankingSystem bankingSystem = new BankingSystem();
 //        bankingSystem.manageBank();
 
-//        InventoryManager inventoryManager = new InventoryManager();
-//        inventoryManager.manageInventory();
+        InventoryManager inventoryManager = new InventoryManager();
+        inventoryManager.manageInventory();
 //        inventoryManager.exportReportToFile();
     }
 }

@@ -1,6 +1,8 @@
 package org.project.library.model;
 
-public class Book {
+import org.project.common.Identifiable;
+
+public class Book implements Identifiable<String> {
     private static int counterStart = 101;
     private final String bookId;
     private String title, author;
@@ -26,10 +28,6 @@ public class Book {
         return bookId;
     }
 
-    public static int getCounterStart() {
-        return counterStart;
-    }
-
     public String getTitle() {
         return title;
     }
@@ -38,9 +36,11 @@ public class Book {
         return author;
     }
 
-    public String getISBN() {
+    @Override
+    public String getId() {
         return ISBN;
     }
+
 
     public int getPublicationYear() {
         return publicationYear;

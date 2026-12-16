@@ -18,7 +18,7 @@ public class Library {
     }
 
     public void addBookToLibrary(Book book) throws DuplicateISBNException {
-        if(!isISBNUnique(book.getISBN())){
+        if(!isISBNUnique(book.getId())){
             throw new DuplicateISBNException("Duplicate ISBN, Book addition failed...!");
         }
         //add to books arraylist
@@ -130,7 +130,7 @@ public class Library {
 
     private Member findMember(String id){
         for(Member member : members){
-            if(member.getMemberId().equalsIgnoreCase(id)){
+            if(member.getId().equalsIgnoreCase(id)){
                 return member;
             }
         }
@@ -148,7 +148,7 @@ public class Library {
 
     private boolean isISBNUnique(String isbn){
         for(Book book : books){
-            if(book.getISBN().equals(isbn)){
+            if(book.getId().equals(isbn)){
                 return false;
             }
         }

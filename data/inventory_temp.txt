@@ -1,0 +1,11 @@
+INVENTORY REPORT - 17-12-2026 00:28:30
+
++------+------------+------------+----------+-----------------+
+| ID   | NAME       | QUANTITY   | PRICE    | CATEGORY        |
+| P1001 | Mint       | 20         | 4.00     | GROCERY         |
+| P1002 | Mango      | 42         | 428.00   | GROCERY         |
+| P1003 | Maggi Masala | 39         | 3.76     | GROCERY         |
++------+------------+------------+----------+-----------------+
+
+Total products: 3
+Total stock value: Rs. 18202.52

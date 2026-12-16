@@ -28,4 +28,16 @@ public class ConsoleDesign {
     public static String yellow(String text){
         return (YELLOW + text + RESET);
     }
+
+    public static void header(String text){
+        System.out.println(text);
+    }
+
+    public static void success(String message){
+        System.out.println(green(message));
+    }
+
+    public static void error(String message){
+        System.out.println(red(message));
+    }
 }

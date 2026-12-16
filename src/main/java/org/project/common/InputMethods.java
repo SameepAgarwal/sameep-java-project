@@ -1,5 +1,8 @@
 package org.project.common;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 
 import static org.project.common.ConsoleDesign.*;
@@ -245,5 +248,16 @@ public class InputMethods {
         result += line;
 //        System.out.println(line);
         return result;
+    }
+
+    public static void ifFileDoesNotExist(Path path) throws IOException {
+        try {
+            if (Files.notExists(path)) {
+                Files.createDirectories(path.getParent());
+                Files.writeString(path, "");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
