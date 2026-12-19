@@ -24,8 +24,8 @@ public class Main {
 //        NumberGuessGame game = new NumberGuessGame();
 //        game.playGame();
 
-//        ReportCardGenerator reportCardGenerator = new ReportCardGenerator();
-//        reportCardGenerator.startReportCardGenerator();
+        ReportCardGenerator reportCardGenerator = new ReportCardGenerator();
+        reportCardGenerator.startReportCardGenerator();
 
 //        LibraryManagementSystem libraryManagementSystem = new LibraryManagementSystem();
 //        libraryManagementSystem.manageLibrary();
@@ -33,8 +33,8 @@ public class Main {
 //        BankingSystem bankingSystem = new BankingSystem();
 //        bankingSystem.manageBank();
 
-        InventoryManager inventoryManager = new InventoryManager();
-        inventoryManager.manageInventory();
+//        InventoryManager inventoryManager = new InventoryManager();
+//        inventoryManager.manageInventory();
 //        inventoryManager.exportReportToFile();
     }
 }
